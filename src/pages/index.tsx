@@ -1,30 +1,21 @@
 import Image from 'next/image';
-import { Inter } from '@next/font/google';
-import Navbar from './components/Navbar/index';
-import Footer from './components/Footer/index';
-import Tilt from './components/Tilt';
-import { useRouter } from 'next/router';
-import Banner from './components/Banner';
-import Header from './components/Header/Header';
-const inter = Inter({ subsets: ['latin'] });
+import Link from 'next/link';
+import Banner from '@/components/Banner';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import Navbar from '@/components/Navbar';
+import Tilt from '@/components/Tilt';
 
 export default function Home() {
-  const router = useRouter();
-  const handleMoreAboutButton = () => {
-    router.push('/about');
-  };
-  const handleContactMeButton = () => {
-    router.push('/contact');
-  };
   return (
     <>
       <Header />
       <main
         className={
-          'flex flex-col flex-1 h-full items-center bg-whitePrimary dark:bg-blackSecondary dark:text-white font-[BaiJamjuree]'
+          'flex flex-col flex-1 h-full items-center bg-whitePrimary dark:bg-blackSecondary dark:text-white'
         }
       >
-        <Navbar></Navbar>
+        <Navbar />
         <div className='flex flex-row max-md:flex-col-reverse flex-1 max-w-[1024px] justify-between items-center my-24 xl:px-0 md:px-4 md:flex-row px-2'>
           <div>
             <div className='text-5xl font-extrabold leading-[64px] animate-slideDownAnim'>
@@ -36,30 +27,28 @@ export default function Home() {
               developing responsive websites for mobile and desktop.
             </p>
             <div className='pt-4 animate-hideAnim'>
-              <button
-                className='rounded-3xl font-semibold px-6 py-3 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 hover:shadow-[0_5px_30px_0px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_5px_30px_0px_rgba(255,255,255,0.5)] transition duration-300'
-                onClick={handleMoreAboutButton}
-                type='button'
+              <Link
+                className='inline-block rounded-3xl font-semibold px-6 py-3 bg-linear-to-r from-green-300 via-blue-500 to-purple-600 hover:shadow-[0_5px_30px_0px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_5px_30px_0px_rgba(255,255,255,0.5)] transition duration-300'
+                href='/about'
               >
                 MORE ABOUT ME
-              </button>
-              <button
-                className='rounded-3xl font-semibold bg-red-500 px-6 py-3 ml-4 border border-black dark:border-whitePrimary bg-transparent hover:bg-purple-600 hover:border-purple-600 dark:hover:bg-green-300 dark:hover:border-green-300 hover:shadow-[0_5px_30px_0px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_5px_30px_0px_rgba(255,255,255,0.5)] transition duration-300'
-                type='button'
-                onClick={handleContactMeButton}
+              </Link>
+              <Link
+                className='inline-block rounded-3xl font-semibold px-6 py-3 ml-4 border border-black dark:border-whitePrimary hover:bg-purple-600 hover:border-purple-600 dark:hover:bg-green-300 dark:hover:border-green-300 hover:shadow-[0_5px_30px_0px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_5px_30px_0px_rgba(255,255,255,0.5)] transition duration-300'
+                href='/contact'
               >
                 CONTACT ME
-              </button>
+              </Link>
             </div>
           </div>
           <Tilt className='flex items-center justify-center rounded-md w-[300px] h-min shadow-[0_5px_30px_0px_rgba(0,0,0,0.5)] dark:shadow-[0_5px_30px_0px_rgba(255,255,255,0.5)] animate-slideDownAnim'>
             <Image
               className='rounded-md '
               src='/my-photo.jpg'
-              alt='13'
+              alt='Portrait of Minh Thuong'
               width={200}
               height={100}
-              priority
+              preload
             />
           </Tilt>
         </div>
@@ -74,7 +63,6 @@ export default function Home() {
                 alt='html'
                 width={80}
                 height={80}
-                priority
               />
               HTML
             </div>
@@ -85,7 +73,6 @@ export default function Home() {
                 alt='css'
                 width={80}
                 height={80}
-                priority
               />
               CSS
             </div>
@@ -96,7 +83,6 @@ export default function Home() {
                 alt='react'
                 width={80}
                 height={80}
-                priority
               />
               REACTJS
             </div>
@@ -107,7 +93,6 @@ export default function Home() {
                 alt='node'
                 width={80}
                 height={80}
-                priority
               />
               NODE
             </div>
@@ -115,10 +100,9 @@ export default function Home() {
               <Image
                 className='rounded-md'
                 src='/database-logo.png'
-                alt='react'
+                alt='database'
                 width={80}
                 height={80}
-                priority
               />
               Database
             </div>
@@ -133,24 +117,25 @@ export default function Home() {
             <div className='flex-1 px-4 py-4'>
               <div className='bg-blackSecondary w-full h-full min-h-[180px] max-h-[250px]'>
                 <Image
-                  className='!relative object-cover h-[unset]'
+                  className='relative! object-cover h-[unset]'
                   src='/yt_1200.png'
                   alt='ytClone'
                   fill
+                  sizes='(max-width: 1024px) 50vw, 512px'
                 />
               </div>
             </div>
             <div className='flex-1 flex flex-col px-4 py-4'>
               <div className='flex'>
-                <button className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
+                <span className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
                   ReactJS
-                </button>
-                <button className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
+                </span>
+                <span className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
                   Node
-                </button>
-                <button className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
+                </span>
+                <span className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
                   API
-                </button>
+                </span>
               </div>
               <div className='text-lg font-bold mt-2'>
                 A clone website of YouTube with basic functions such as
@@ -164,21 +149,22 @@ export default function Home() {
             <div className='flex-1 px-4 py-4'>
               <div className='bg-blackSecondary w-full h-full rounded-lg min-h-[180px] max-h-[250px]'>
                 <Image
-                  className='!relative object-cover h-[unset]'
+                  className='relative! object-cover h-[unset]'
                   src='/home-fixing.jpg'
                   alt='home-fixing'
                   fill
+                  sizes='(max-width: 1024px) 50vw, 512px'
                 />
               </div>
             </div>
             <div className='flex-1 flex flex-col px-4 py-4'>
               <div className='flex'>
-                <button className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
+                <span className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
                   ReactJS
-                </button>
-                <button className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
+                </span>
+                <span className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
                   Service
-                </button>
+                </span>
               </div>
               <div className='text-lg font-bold mt-2'>
                 A service booking website that lets users search for available
@@ -193,22 +179,23 @@ export default function Home() {
               <div className='bg-blackSecondary w-full h-full rounded-lg min-h-[180px]'>
                 <div className='bg-blackSecondary w-full h-full rounded-lg min-h-[180px] max-h-[250px]'>
                   <Image
-                    className='!relative object-cover h-[unset]'
+                    className='relative! object-cover h-[unset]'
                     src='/websdk.jpg'
                     alt='websdk'
                     fill
+                    sizes='(max-width: 1024px) 50vw, 512px'
                   />
                 </div>
               </div>
             </div>
             <div className='flex-1 flex flex-col px-4 py-4'>
               <div className='flex'>
-                <button className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
+                <span className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
                   ReactJS
-                </button>
-                <button className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
+                </span>
+                <span className='rounded-xl bg-white px-3 py-1 text-black mr-2 font-semibold'>
                   SDK
-                </button>
+                </span>
               </div>
               <div className='text-lg font-bold mt-2'>
                 A Web SDK that provides reusable and responsive UI components
