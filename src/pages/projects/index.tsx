@@ -1,7 +1,7 @@
-import Navbar from '../components/Navbar';
-import * as React from 'react';
-import Footer from '../components/Footer';
-import Header from '../components/Header/Header';
+import Navbar from '@/components/Navbar';
+import { useState } from 'react';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 const projectsList = [
   { id: 'HomeService', name: 'Home fixing service' },
   { id: 'WebSDK', name: 'Web SDK' },
@@ -10,37 +10,37 @@ const projectsList = [
   { id: 'NextPortfolio', name: 'NextJS Porfolio' },
 ];
 const Projects = () => {
-  const [currentProject, setCurrentProject] = React.useState('HomeService');
+  const [currentProject, setCurrentProject] = useState('HomeService');
   const handleSelectProject = (project: string) => {
     setCurrentProject(project);
   };
   return (
     <>
-      <Header />
+      <Header title='My Projects' />
       <main
         className={
-          'flex flex-col flex-1 min-h-screen h-max justify-between items-center bg-whitePrimary dark:bg-blackSecondary dark:text-white font-[BaiJamjuree]'
+          'flex flex-col flex-1 min-h-screen h-max justify-between items-center bg-whitePrimary dark:bg-blackSecondary dark:text-white'
         }
       >
         <Navbar />
         <div className='flex flex-col max-w-[1024px] h-screen mt-24 flex-1 w-full xl:px-0 md:px-4 px-2'>
           <div className='flex-1 w-full item-start mb-24'>
-            <h2 className='text-6xl font-bold text-transparent leading-[48px] gradient-text animate-slideDownAnim'>
+            <h2 className='text-6xl font-bold leading-[48px] gradient-text animate-slideDownAnim'>
               Projects
             </h2>
             <div className='relative flex max-sm:flex-col gap-10 flex-1 justify-between mt-5'>
-              <div className='min-w-[300px] before:absolute before:-top-1 before:-left-1 before:w-[90px] before:h-[90px] before:rounded-tl-lg before:content-[" "] before:bg-gradient-to-r before:from-green-300 before:via-blue-500 before:to-purple-600'>
+              <div className='min-w-[300px] before:absolute before:-top-1 before:-left-1 before:w-[90px] before:h-[90px] before:rounded-tl-lg before:content-[" "] before:bg-linear-to-r before:from-green-300 before:via-blue-500 before:to-purple-600'>
                 <ul className='relative z-1 w-max bg-whitePrimary dark:bg-blackSecondary rounded-tl-md pt-8 pl-8'>
                   {projectsList.map((project) => {
                     return (
                       <li
                         key={project.id}
-                        className='text-lg w-max mb-4 cursor-pointer bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 hover:bg-gradient-to-l translate-x-0 origin-left transition-all duration-200 hover:tracking-wide animate-slideDownAnim'
+                        className='text-lg w-max mb-4 cursor-pointer bg-linear-to-r from-green-300 via-blue-500 to-purple-600 hover:bg-linear-to-l translate-x-0 origin-left transition-all duration-200 hover:tracking-wide animate-slideDownAnim'
                         onClick={() => handleSelectProject(project.id)}
                       >
                         <div className='w-full h-full bg-whitePrimary dark:bg-blackSecondary'>
                           {project.name}
-                          <div className='w-full h-1 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600'></div>
+                          <div className='w-full h-1 bg-linear-to-r from-green-300 via-blue-500 to-purple-600'></div>
                         </div>
                       </li>
                     );
@@ -69,7 +69,7 @@ const Projects = () => {
                         </p>
                         <div className='w-fit mt-4 animate-hideAnim'>
                           Company project
-                          <div className='w-full h-1 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600'></div>
+                          <div className='w-full h-1 bg-linear-to-r from-green-300 via-blue-500 to-purple-600'></div>
                         </div>
                       </div>
                     </div>
@@ -92,7 +92,7 @@ const Projects = () => {
                         </p>
                         <div className='w-fit mt-4 animate-hideAnim'>
                           Company project
-                          <div className='w-full h-1 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600'></div>
+                          <div className='w-full h-1 bg-linear-to-r from-green-300 via-blue-500 to-purple-600'></div>
                         </div>
                       </div>
                     </div>
@@ -124,7 +124,7 @@ const Projects = () => {
                           >
                             Github
                           </a>
-                          <div className='w-full h-1 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600'></div>
+                          <div className='w-full h-1 bg-linear-to-r from-green-300 via-blue-500 to-purple-600'></div>
                         </div>
                       </div>
                     </div>
@@ -155,7 +155,7 @@ const Projects = () => {
                           >
                             Github
                           </a>
-                          <div className='w-full h-1 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600'></div>
+                          <div className='w-full h-1 bg-linear-to-r from-green-300 via-blue-500 to-purple-600'></div>
                         </div>
                       </div>
                     </div>
@@ -183,7 +183,7 @@ const Projects = () => {
                           >
                             Github
                           </a>
-                          <div className='w-full h-1 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600'></div>
+                          <div className='w-full h-1 bg-linear-to-r from-green-300 via-blue-500 to-purple-600'></div>
                         </div>
                       </div>
                     </div>
@@ -193,12 +193,12 @@ const Projects = () => {
                     Select a Project
                   </div>
                 )}
-                <div className='h-full w-1 bg-gradient-to-b from-green-300 via-blue-500 to-purple-600'></div>
+                <div className='h-full w-1 bg-linear-to-b from-green-300 via-blue-500 to-purple-600'></div>
               </div>
             </div>
           </div>
         </div>
-        <Footer></Footer>
+        <Footer />
       </main>
     </>
   );

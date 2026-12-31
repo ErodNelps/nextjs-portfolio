@@ -1,9 +1,15 @@
 import Head from 'next/head';
-import * as React from 'react';
-const Header = () => {
+
+const SITE_NAME = 'Splendora Portfolio';
+
+type HeaderProps = {
+  title?: string;
+};
+
+const Header = ({ title }: HeaderProps) => {
   return (
     <Head>
-      <title>My Projects | Splendora Portfolio</title>
+      <title>{title ? `${title} | ${SITE_NAME}` : SITE_NAME}</title>
       <meta
         name='description'
         content='Frontend Developer Portfolio with NextJS'

@@ -1,25 +1,20 @@
-import Navbar from '../components/Navbar';
-import * as React from 'react';
-import Footer from '../components/Footer';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faLinkedinIn,
-  faFacebookF,
-  faGithub,
-} from '@fortawesome/free-brands-svg-icons';
 import Image from 'next/image';
-import Header from '../components/Header/Header';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import Navbar from '@/components/Navbar';
+import { socialLinks } from '@/data/links';
 
 const About = () => {
   return (
     <>
-      <Header />
-      <main className='flex flex-col flex-1 h-full items-center bg-whitePrimary dark:bg-blackSecondary text-black dark:text-white font-[BaiJamjuree]'>
-        <Navbar></Navbar>
+      <Header title='About' />
+      <main className='flex flex-col flex-1 h-full items-center bg-whitePrimary dark:bg-blackSecondary text-black dark:text-white'>
+        <Navbar />
         <div className='w-full flex flex-row max-md:flex-col flex-1 max-w-[1024px] justify-between items-center mt-24 mb-12 xl:px-0 md:px-4 md:flex-row px-2'>
           <div className='text-5xl font-extrabold flex-1 self-start animate-slideDownAnim'>
             <p className='leading-[56px]'>Hi again,</p>
-            <p className='text-transparent leading-[56px] bg-clip-text bg-gradient-to-r from-green-300 via-blue-500 to-purple-600'>
+            <p className='leading-[56px] gradient-text'>
               I&apos;m Phung Tran Minh Thuong
             </p>
           </div>
@@ -33,82 +28,64 @@ const About = () => {
               medium projects, from various customers inside and outside
               VietNam.
             </p>
-            <button
-              className='rounded-3xl font-semibold px-6 py-3 mt-4 w-72 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 hover:shadow-[0_5px_30px_0px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_5px_30px_0px_rgba(255,255,255,0.5)] transition duration-300 animate-slideDownAnim'
-              type='button'
+            <a
+              className='inline-block text-center rounded-3xl font-semibold px-6 py-3 mt-4 w-72 bg-linear-to-r from-green-300 via-blue-500 to-purple-600 hover:shadow-[0_5px_30px_0px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_5px_30px_0px_rgba(255,255,255,0.5)] transition duration-300 animate-slideDownAnim'
+              href='/FrontEnd_PTMT_CV.docx'
+              download='FrontEnd_Phung_Tran_Minh_Thuong_CV'
             >
-              <a
-                href='/FrontENd_PTMT_CV.docx'
-                download='FrontEnd_Phung_Tran_Minh_Thuong_CV'
-              >
-                DOWNLOAD MY CV
-              </a>
-            </button>
+              DOWNLOAD MY CV
+            </a>
           </div>
         </div>
         <div className='flex gap-10 mt-4'>
-          <button className='w-[40px] h-[40px] text-xl rounded-full bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 hover:scale-110 transition duration-200 animate-slideDownAnim'>
+          {socialLinks.map((link) => (
             <a
-              className='text-blueGray-600 hover:text-blueGray-800 font-semibold block text-sm'
-              href='https://www.linkedin.com/in/th%C6%B0%C6%A1ng-minh-866714204/'
+              key={link.href}
+              className='w-[40px] h-[40px] text-lg flex items-center justify-center rounded-full bg-linear-to-r from-green-300 via-blue-500 to-purple-600 hover:scale-110 transition duration-200 animate-slideDownAnim'
+              href={link.href}
               target='_blank'
               rel='noopener noreferrer'
+              aria-label={link.label}
             >
-              <FontAwesomeIcon icon={faLinkedinIn} />
+              <FontAwesomeIcon icon={link.icon} />
             </a>
-          </button>
-          <button className='w-[40px] h-[40px] text-lg rounded-full bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 hover:scale-110 transition duration-200 animate-slideDownAnim'>
-            <a
-              className='text-blueGray-600 hover:text-blueGray-800 font-semibold block text-sm'
-              href='https://www.facebook.com/DoRaAquaRis/'
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              <FontAwesomeIcon icon={faFacebookF} />
-            </a>
-          </button>
-          <button className='w-[40px] h-[40px] text-lg items-center rounded-full bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 hover:scale-110 transition duration-200 animate-slideDownAnim'>
-            <a
-              className='text-blueGray-600 hover:text-blueGray-800 font-semibold block text-sm'
-              href='https://github.com/ErodNelps'
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              <FontAwesomeIcon icon={faGithub} />
-            </a>
-          </button>
+          ))}
         </div>
         <div className='w-full min-h-[300px] relative max-md:flex-col flex-1 grid grid-cols-3 grid-rows-[repeat(2,_minmax(0,_300px))] gap-4 grid-flow-row max-w-[1024px] my-24 xl:px-0 md:px-4 px-2'>
           <div className='h-full row-start-1 row-end-3'>
             <Image
-              className='!relative object-cover h-[unset] animate-slideDownAnim'
+              className='relative! object-cover h-[unset] animate-slideDownAnim'
               src='/pexels-grid-1.jpg'
-              alt='pexels-2'
+              alt='Laptop, phone and mouse on a desk'
               fill
+              sizes='(max-width: 1024px) 33vw, 341px'
             />
           </div>
           <div className='h-full row-start-1 row-end-3'>
             <Image
-              className='!relative object-cover row-start-1 row-end-3 h-[unset] animate-slideDownAnim'
+              className='relative! object-cover row-start-1 row-end-3 h-[unset] animate-slideDownAnim'
               src='/pexels-grid-2.jpg'
-              alt='pexels-1'
+              alt='Desk with headphones, notebook and phone'
               fill
+              sizes='(max-width: 1024px) 33vw, 341px'
             />
           </div>
           <div>
             <Image
-              className='!relative object-cover h-[unset] animate-slideDownAnim'
+              className='relative! object-cover h-[unset] animate-slideDownAnim'
               src='/pexels-grid-3.jpg'
-              alt='pexels-3'
+              alt='HTML code on a screen'
               fill
+              sizes='(max-width: 1024px) 33vw, 341px'
             />
           </div>
           <div>
             <Image
-              className='object-cover !relative h-[unset] animate-slideDownAnim'
+              className='object-cover relative! h-[unset] animate-slideDownAnim'
               src='/pexels-grid-4.jpg'
-              alt='pexels-4'
+              alt='Potted plant beside printed artwork'
               fill
+              sizes='(max-width: 1024px) 33vw, 341px'
             />
           </div>
         </div>
@@ -129,7 +106,7 @@ const About = () => {
                   2017-2022
                 </p>
               </div>
-              <hr className='text-gray-500'></hr>
+              <hr className='border-gray-200' />
             </div>
           </div>
           <div className='flex flex-col flex-1 max-md:mt-10 w-full justify-between h-full animate-slideDownAnim'>
@@ -150,7 +127,7 @@ const About = () => {
                   2021-2022
                 </p>
               </div>
-              <hr className='text-gray-500'></hr>
+              <hr className='border-gray-200' />
             </div>
           </div>
         </div>
